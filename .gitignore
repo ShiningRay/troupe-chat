@@ -1,6 +1,13 @@
-lib/
-bin/
+# 只锚根目录的 lib/ 与旧版客户端遗留的 shards 目录：
+# 未锚定的 lib/ 会连 ruby/protocol/lib、ruby/server/lib 一起吞掉——Ruby 实现的
+# 源码因此从未入库（2026-12-08 巡检发现，rake test 报 cannot load chat/protocol）。
+/lib/
+/bin/
 .crystal/
+client/lib/
+server/lib/
+crystal/server/lib/
+crystal/protocol/lib/
 *.db
 *.db-wal
 *.db-shm
